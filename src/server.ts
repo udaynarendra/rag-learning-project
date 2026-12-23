@@ -1,0 +1,11 @@
+import dotenv from 'dotenv';
+dotenv.config();
+import express from 'express';
+import { askRouter } from './Routes/ask.routes.js';
+import { healthCheck } from './controllers/health.controller.js';
+const app=express();
+app.use(express.json());
+app.use('/api',askRouter);
+app.use('/api/check',healthCheck);
+const PORT=Number(process.env.PORT??5000);
+app.listen(PORT,()=>console.log('server is running on port 5000'));
